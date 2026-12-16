@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+const enabled=process.env.BLOG_ACCOUNTS_ENABLED==='1';
+---
+<Base title="Account"><section class="account"><p class="muted">A.BLOG / ACCOUNT</p><h1 data-zh="用户账户" data-en="Your account">用户账户</h1>{!enabled?<p data-zh="账户服务尚未启用。" data-en="Account service is not enabled yet.">账户服务尚未启用。</p>:<><form method="post" action="/account/action"><label data-zh="验证方式" data-en="Verification method">验证方式</label><select name="channel"><option value="email">Email / 邮箱</option><option value="phone">Phone / 手机</option></select><label data-zh="邮箱或国际手机号码" data-en="Email or international phone">邮箱或国际手机号码</label><input name="contact" required maxlength="254" autocomplete="username"/><label data-zh="密码" data-en="Password">密码</label><input type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password"/><button name="action" value="login" data-zh="登录" data-en="Sign in">登录</button></form><p data-zh="注册及验证码服务尚待接通。" data-en="Registration and verification are not yet available.">注册及验证码服务尚待接通。</p></>}</section></Base>
+<style>.account{max-width:440px;margin:48px auto;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:20px}.account h1{font-size:32px}.account button{background:var(--fg);color:var(--bg)}.account form{gap:14px}</style>
