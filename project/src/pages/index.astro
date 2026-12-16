@@ -1,17 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import {db,setting,safeMedia} from '../lib/db';
-const kind=Astro.url.searchParams.get('kind');
+const kind=Astro.url.searchParams.get('kind')||'';
 const query=(Astro.url.searchParams.get('q')||'').trim().slice(0,100);
-const sections=db.prepare('SELECT * FROM sections WHERE visible=1 ORDER BY position,id').all();
-const allPosts=db.prepare('SELECT * FROM posts WHERE published=1 ORDER BY id DESC').all();
-const posts=allPosts.filter(p=>(!Number(Astro.url.searchParams.get('category'))||p.category_id===Number(Astro.url.searchParams.get('category')))&&(!query||[p.title,p.body].some(v=>String(v).toLowerCase().includes(query.toLowerCase()))));
-const categories=db.prepare('SELECT * FROM categories ORDER BY position,id').all();
 const category=Number(Astro.url.searchParams.get('category'))||0;
-const blocks=kind?[{title:kind,kind}]:sections;
+const categories=db.prepare('SELECT * FROM categories ORDER BY position,id').all();
+const sections=db.prepare('SELECT * FROM sections WHERE visible=1 ORDER BY position,id').all();
+const posts=db.prepare('SELECT * FROM posts WHERE published=1 ORDER BY id DESC').all().filter(p=>(!category||p.category_id===category)&&(!query||[p.title,p.body].some(v=>String(v).toLowerCase().includes(query.toLowerCase()))));
+const labels:Record<string,string>={article:'文章',video:'视频',image:'相册'};
+const blocks=kind||category||query?[{title:query?'搜索结果':category?String(categories.find(c=>c.id===category)?.name||'分类'):labels[kind]||'内容',kind,category_id:category}]:sections;
+const filtered=Boolean(kind||category||query);
 ---
-<Base title={setting('site_name')}><div class="hero"><p class="muted">PERSONAL BLOG / JOURNAL</p><h1>{setting('site_name')}</h1><p>{setting('intro')}</p></div>
-<form method="get" action="/" class="row" role="search"><input name="q" value={query} placeholder="搜索文章 / Search" aria-label="搜索文章 / Search"/><button data-zh="搜索" data-en="Search">搜索</button></form><div class="row" style="margin:24px 0"><a href="/" class="muted">全部 / All</a>{categories.map(c=><a href={'/?category='+c.id} aria-current={category===c.id?'page':undefined}>{String(c.name)}</a>)}</div>
-{blocks.map(s=><section><h2>{String(s.title)}</h2>{posts.filter(p=>(!('category_id' in s)||!s.category_id||p.category_id===s.category_id)&&(!['article','video','image'].includes(String(s.kind))||p.kind===s.kind)).length===0&&<div class="card"><h3 data-zh="暂无内容" data-en="No posts yet">暂无内容</h3><p data-zh="发布内容后将在这里显示。" data-en="Published posts will appear here.">发布内容后将在这里显示。</p></div>}<div class="grid">{posts.filter(p=>(!('category_id' in s)||!s.category_id||p.category_id===s.category_id)&&(!['article','video','image'].includes(String(s.kind))||p.kind===s.kind)).map(p=><a class="card" href={'/post/'+p.id}>{p.kind==='image'&&safeMedia(String(p.media_url))&&<img loading="lazy" src={safeMedia(String(p.media_url))} alt={String(p.title)}/>}<p class="muted">{String(p.kind)}</p><h3>{String(p.title)}</h3><p>{String(p.body).slice(0,100)}</p></a>)}</div></section>)}
-{blocks.length===0&&<div class="card"><p>暂无可见板块，请在后台添加。</p></div>}
-</Base>
+<Base title={setting('site_name')}>
+<div class="journal">
+<aside class="profile"><div class="monogram" aria-hidden="true">{setting('site_name').slice(0,1).toUpperCase()}</div><p class="eyebrow">PERSONAL JOURNAL</p><h1>{setting('site_name')}</h1><p class="intro">{setting('intro')}</p><div class="profile-links"><a href="/" data-zh="全部内容" data-en="All posts">全部内容</a>{categories.map(c=><a href={'/?category='+c.id} aria-current={category===c.id?'page':undefined}>{String(c.name)}</a>)}</div><form method="get" action="/" role="search"><input name="q" value={query} placeholder="搜索 / Search" aria-label="搜索 / Search"/><button data-zh="搜索" data-en="Search">搜索</button></form></aside>
+<div class="feed"><div class="feed-top"><span class="eyebrow">THE JOURNAL</span><span class="muted">{posts.length} <span data-zh="篇内容" data-en="posts">篇内容</span></span></div>
+{blocks.map(s=>{const items=posts.filter(p=>(!s.category_id||p.category_id===s.category_id)&&(!['article','video','image'].includes(String(s.kind))||p.kind===s.kind));return <section class="feed-section"><h2>{String(s.title)}</h2>{items.length===0?<div class="empty"><span aria-hidden="true">✳</span><h3 data-zh="等待新的故事" data-en="New stories await">等待新的故事</h3><p data-zh="发布内容后将在这里显示。" data-en="Published posts will appear here.">发布内容后将在这里显示。</p></div>:<div class="feed-list">{items.map(p=><a class="entry" href={'/post/'+p.id}><div><div class="entry-meta"><span>{labels[String(p.kind)]||'文章'}</span><time>{String(p.created_at).slice(0,10)}</time></div><h3>{String(p.title)}</h3><p>{String(p.body).slice(0,140)}</p></div>{p.kind==='image'&&safeMedia(String(p.media_url))?<img loading="lazy" width="160" height="110" src={safeMedia(String(p.media_url))} alt={String(p.title)}/>:<span class="entry-arrow" aria-hidden="true">↗</span>}</a>)}</div>}</section>})}
+{blocks.length===0&&<div class="empty"><p data-zh="暂无可见板块" data-en="No visible sections">暂无可见板块</p></div>}
+{filtered&&<a href="/" data-zh="返回全部内容" data-en="Back to all posts">返回全部内容</a>}
+</div></div></Base>
+<style>
+.journal{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:48px 0}.profile{align-self:start;position:sticky;top:32px}.monogram{width:76px;height:76px;border-radius:24px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:40px;font-weight:700}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:650}.profile h1{font-size:34px;line-height:1.2;letter-spacing:-1px;margin:10px 0}.intro{color:var(--muted);overflow-wrap:anywhere}.profile-links{display:grid;gap:10px;margin:28px 0}.profile-links a[aria-current]{color:var(--accent);font-weight:700}.profile input{min-width:0;width:100%}.feed-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.feed-section{margin:28px 0 42px}.feed-section h2{font-size:22px;letter-spacing:-.4px}.entry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}.entry h3{font-size:23px;line-height:1.4;margin:8px 0}.entry p{color:var(--muted);margin:0;overflow-wrap:anywhere}.entry-meta{display:flex;gap:14px;color:var(--muted);font-size:12px}.entry img{width:160px;height:110px;object-fit:cover}.entry-arrow{font-size:22px;color:var(--muted)}.empty{padding:48px 24px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--muted)}.empty>span{font-size:30px}.empty h3{color:var(--fg)}@media(max-width:760px){.journal{grid-template-columns:1fr;gap:28px;padding:24px 0}.profile{position:static}.profile-links{display:flex;flex-wrap:wrap}.entry img{width:100px;height:80px}}
+</style>
