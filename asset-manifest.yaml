@@ -1,0 +1,29 @@
+project_id: A_BLOG
+repository: Aerastart/A.blog
+status: local_environment_prepared
+local_repository:
+  recorded_path: 'E:\A\A.Blog'
+  verified_this_session: true
+  sync: user_confirmed
+host_port_range: '3501-3600'
+actual_services: []
+actual_ports: []
+databases: []
+containers: []
+volumes: []
+network: not_applicable
+database_account: not_applicable
+project_config_path: 'E:\AI\Config\Projects\A.Blog'
+project_secrets_path: 'E:\AI\Secrets\Projects\A.Blog'
+verified_resources:
+  - {name: Node.js, path: 'E:\AI\Environment\NodeJS\node.exe', version: '26.14.0', scope: shared, purpose: runtime}
+  - {name: SQLite module, path: 'E:\AI\Environment\NodeJS\node.exe', version: unknown, purpose: embedded database runtime}
+  - {name: dependencies, path: 'E:\A\A.Blog\project\node_modules', version: '295 packages; exact resolved versions pending', purpose: application dependencies}
+  - {name: runtime configuration, path: 'E:\AI\Config\Projects\A.Blog\runtime.json', version: not_applicable, purpose: nonsecret configuration}
+  - {name: credential directory, path: 'E:\AI\Secrets\Projects\A.Blog', version: not_applicable, purpose: credentials; no credential file confirmed}
+  - {name: database directory, path: 'E:\AI\data\Database\A.Blog', version: not_applicable, purpose: database storage; blog.sqlite absent}
+  - {name: logs directory, path: 'E:\AI\data\Logs\A.Blog', version: not_applicable, purpose: project logs}
+  - {name: npm configuration, path: 'E:\AI\Config\Common\NodeJS\npmrc', scope: shared, purpose: npm configuration}
+task: first_formal_web_start
+account: local_user_not_reported
+verification: '2026-12-17 user PowerShell receipt; environment preparation successful; 3501 no listener; runtime not verified; npm install-script warnings pending'
