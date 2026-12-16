@@ -8,6 +8,7 @@ const categories=db.prepare('SELECT * FROM categories ORDER BY position,id').all
 const sections=db.prepare('SELECT * FROM sections WHERE visible=1 ORDER BY position,id').all();
 const posts=db.prepare(`SELECT id,title,substr(body,1,140) AS body,category_id,kind,media_url,created_at FROM posts WHERE published=1 AND (?=0 OR category_id=?) AND (?=\'\' OR kind=?) AND (?=\'\' OR instr(lower(title),lower(?))>0 OR instr(lower(body),lower(?))>0) ORDER BY id DESC`).all(category,category,kind,kind,query,query,query);
 const englishLabels:Record<string,string>={article:'Article',video:'Video',image:'Gallery'};
+const englishLabels:Record<string,string>={article:'Article',video:'Video',image:'Gallery'};
 const labels:Record<string,string>={article:'文章',video:'视频',image:'相册'};
 const blocks=kind||category||query?[{title:query?'搜索结果':category?String(categories.find(c=>c.id===category)?.name||'分类'):labels[kind]||'内容',kind,category_id:category}]:sections;
 const filtered=Boolean(kind||category||query);
