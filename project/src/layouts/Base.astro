@@ -14,4 +14,12 @@ body:not(.admin) header{border-bottom:1px solid var(--line);max-width:1040px}bod
 article{white-space:normal}.prose{font-size:17px;line-height:1.85}.prose pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:16px;border-radius:10px;white-space:pre}.prose code{font-family:monospace}.prose blockquote{border-left:3px solid var(--accent);margin:20px 0;padding-left:18px;color:var(--muted)}
 .admin .grid input{width:100%;min-width:0}.admin .grid img{width:100%;aspect-ratio:4/3;object-fit:cover}.admin textarea{width:100%;resize:vertical}.admin :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .admin details{border-top:1px solid var(--line);padding:14px 0}.admin summary{cursor:pointer;font-weight:600}.admin .editor-tools button{padding:5px 12px}.admin #posts>form>button:last-of-type{background:var(--fg);color:var(--bg)}.admin .section-item[draggable]{cursor:grab}.admin .section-item input,.admin .section-item select{max-width:100%}
+
+:root{--bg:#faf9f6;--fg:#252722;--muted:#71746b;--card:#fffefa;--line:#e4e3dc;--accent:#42634e}
+html[data-theme=dark]{--bg:#171a18;--fg:#e8eae4;--muted:#a2aaa0;--card:#202520;--line:#363e36;--accent:#a4c9a9}
+body{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body:not(.admin) header{padding-top:30px;padding-bottom:24px}body:not(.admin) nav{font-size:14px;gap:22px}nav button{font-size:12px;background:transparent;border-radius:20px}a,button,input,textarea,select{transition:color .15s,border-color .15s,background-color .15s}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.admin{--bg:#f3f5f4;--card:#fff;--line:#dfe5e1}.admin[data-theme=dark],html[data-theme=dark] .admin{--bg:#171a18;--card:#202520;--line:#363e36}.admin header{max-width:1280px;border-bottom:1px solid var(--line)}.admin-nav{padding:24px 16px;gap:8px}.admin-nav strong{padding:0 10px 12px;font-size:13px;color:var(--muted)}.admin-nav a{padding:10px;border-radius:8px;font-size:14px}.admin-nav a:hover{background:var(--bg)}.admin .card{padding:24px}.admin h2{font-size:20px}.admin .page-content>section{margin:24px 0}.admin .page-content> .grid h2{font-size:32px;margin:8px 0 0}.admin input:not([type=checkbox]),.admin textarea,.admin select{max-width:100%}.admin button:hover{background:var(--bg)}.admin .row{gap:8px}
+@media(max-width:600px){body:not(.admin) nav{gap:12px}body:not(.admin) header{padding:18px 16px}.admin .card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
