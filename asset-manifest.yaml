@@ -1,0 +1,15 @@
+project_id: A_BLOG
+repository: Aerastart/A.blog
+status: initialization
+local_repository:
+  recorded_path: 'E:\A\A.Blog'
+  verified_this_session: false
+host_port_range: '3501-3600'
+actual_services: []
+actual_ports: []
+databases: []
+containers: []
+volumes: []
+project_config_path: 'E:\AI\Config\Projects\A.Blog'
+project_secrets_path: 'E:\AI\Secrets\Projects\A.Blog'
+verification: 'GitHub-only; no local execution'
