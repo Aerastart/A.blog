@@ -9,6 +9,7 @@ if(!authorized(request))return challenge();
 if(request.headers.get('origin')!==url.origin)return new Response('Forbidden',{status:403});
 const n=Number(request.headers.get('content-length'));if(!Number.isSafeInteger(n)||n<1||n>2000000||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return new Response('Invalid request',{status:400});
 const f=await request.formData();const str=(k:string)=>String(f.get(k)||'').trim();const action=str('action'),id=Number(str('id')),category=Number(str('category_id'))||null;
+if(!Number.isSafeInteger(id)||id<0||(category!==null&&(!Number.isSafeInteger(category)||category<1)))return new Response('Invalid identifier',{status:400});
 const kind=['article','image','video','latest'].includes(str('kind'))?str('kind'):'article';
 try{
 if(action==='media-delete'){const name=str('name');if(!validName(name))throw Error();const url='/media/'+name;if(db.prepare('SELECT id FROM posts WHERE media_url=? OR instr(body,?)>0 LIMIT 1').get(url,url))return new Response('Media is referenced by content',{status:409});unlinkSync(join(mediaRoot(),name));}
