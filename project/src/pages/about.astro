@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import {setting} from '../lib/db';
+---
+<Base title={setting('site_name')}><article class="about"><p class="muted">ABOUT / JOURNAL</p><h1>{setting('site_name')}</h1><p>{setting('intro')}</p><a href="/" data-zh="浏览博客" data-en="Explore the journal">浏览博客</a></article></Base>
+<style>.about{max-width:680px;margin:60px auto}.about h1{font-size:clamp(36px,7vw,64px);line-height:1.2}.about p{white-space:pre-wrap;overflow-wrap:anywhere}.about a{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:12px 20px}</style>
