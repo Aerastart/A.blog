@@ -6,7 +6,7 @@ const p=db.prepare('SELECT posts.*,categories.name AS category_name FROM posts L
 if(!p) Astro.response.status=404;
 const url=p?safeMedia(String(p.media_url)):'';
 const related=p?db.prepare('SELECT id,title FROM posts WHERE published=1 AND id<>? ORDER BY (category_id IS ?) DESC,id DESC LIMIT 3').all(p.id,p.category_id):[];
-const directVideo=url&&/\.(mp4|webm|ogg)$/i.test(new URL(url).pathname);
+const directVideo=url&&/\.(mp4|webm|ogg)$/i.test(new URL(url,Astro.url.origin).pathname);
 ---
 <Base title={p?String(p.title):'404'}>
 <article class="reading">
