@@ -14,7 +14,7 @@ const directVideo=url&&/\.(mp4|webm|ogg)$/i.test(new URL(url,Astro.url.origin).p
 <a class="back" href="/" data-zh="返回博客" data-en="Back to journal">返回博客</a>
 {p?<><div class="article-head"><div class="meta">{p.category_name&&<a href={'/?category='+p.category_id}>{String(p.category_name)}</a>}<time>{String(p.created_at).slice(0,10)}</time></div><h1>{String(p.title)}</h1></div>
 {url&&p.kind==='image'&&<figure><img src={url} alt={String(p.title)} decoding="async"/></figure>}
-{url&&p.kind==='video'&&<figure>{embed&&<iframe title={String(p.title)} src={embed} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allowfullscreen></iframe>}{directVideo&&<video controls preload="none" playsinline src={url}></video>}<p><a class="source" href={url} target="_blank" rel="noopener noreferrer" data-zh="打开原视频" data-en="Open original video">打开原视频</a></p></figure>}
+{url&&p.kind==='video'&&<figure>{embed&&<iframe title={String(p.title)} src={embed} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allowfullscreen></iframe>}{directVideo&&<video controls preload="metadata" playsinline src={url}></video>}<p><a class="source" href={url} target="_blank" rel="noopener noreferrer" data-zh="打开原视频" data-en="Open original video">打开原视频</a></p></figure>}
 <div class="prose" set:html={renderMarkdown(String(p.body))}/>
 {related.length>0&&<section class="related"><h2 data-zh="继续阅读" data-en="More stories">继续阅读</h2>{related.map(item=><a href={'/post/'+item.id}>{String(item.title)} <span aria-hidden="true">↗</span></a>)}</section>}</>:<h1 data-zh="内容不存在" data-en="Post not found">内容不存在</h1>}
 </article></Base>
