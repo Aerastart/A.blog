@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import {db,setting,safeMedia} from '../lib/db';
 const rawKind=Astro.url.searchParams.get('kind')||'';const kind=['article','image','video'].includes(rawKind)?rawKind:'';
 const query=(Astro.url.searchParams.get('q')||'').trim().slice(0,100);
-const category=Number(Astro.url.searchParams.get('category'))||0;
+const rawCategory=Number(Astro.url.searchParams.get('category'));const category=Number.isSafeInteger(rawCategory)&&rawCategory>0?rawCategory:0;
 const categories=db.prepare('SELECT * FROM categories ORDER BY position,id').all();
 const sections=db.prepare('SELECT * FROM sections WHERE visible=1 ORDER BY position,id').all();
 const posts=db.prepare(`SELECT id,title,substr(body,1,140) AS body,category_id,kind,media_url,created_at FROM posts WHERE published=1 AND (?=0 OR category_id=?) AND (?=\'\' OR kind=?) AND (?=\'\' OR instr(lower(title),lower(?))>0 OR instr(lower(body),lower(?))>0) ORDER BY id DESC`).all(category,category,kind,kind,query,query,query);
