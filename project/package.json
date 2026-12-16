@@ -1,0 +1,17 @@
+{
+  "name": "a-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 3501",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/node": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
