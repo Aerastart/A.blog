@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 3501",
     "build": "astro build",
-    "start": "node dist/server/entry.mjs"
+    "start": "node dist/server/entry.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "verify": "npm run test && npm run build"
   },
   "dependencies": {
     "astro": "^5.0.0",
