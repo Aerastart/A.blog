@@ -1,8 +1,9 @@
 ---
+import {renderMarkdown} from '../../lib/markdown';
 import Base from '../../layouts/Base.astro';
 import {db,safeMedia} from '../../lib/db';
 const p=db.prepare('SELECT * FROM posts WHERE id=? AND published=1').get(Number(Astro.params.id));
 if(!p) return new Response('Not found',{status:404});
 const url=safeMedia(String(p.media_url));
 ---
-<Base title={String(p.title)}><article><h1>{String(p.title)}</h1><p class="muted">{String(p.created_at)}</p>{url&&p.kind==='image'&&<img src={url} alt={String(p.title)}/>} {url&&p.kind==='video'&&<><video controls preload="none" src={url}></video><p><a href={url} rel="noopener noreferrer">打开原视频 / Open source</a></p></>}<p>{String(p.body)}</p></article></Base>
+<Base title={String(p.title)}><article><h1>{String(p.title)}</h1><p class="muted">{String(p.created_at)}</p>{url&&p.kind==='image'&&<img src={url} alt={String(p.title)}/>} {url&&p.kind==='video'&&<><video controls preload="none" src={url}></video><p><a href={url} rel="noopener noreferrer">打开原视频 / Open source</a></p></>}<div class="prose" set:html={renderMarkdown(String(p.body))}/></article></Base>
