@@ -1,6 +1,6 @@
 // Deliberately limited Markdown subset; escape all user HTML first.
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-function inline(s:string){return escape(s).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
+function inline(s:string){return s.split(/(`[^`]+`|!?\[[^\]\n]+\]\([^\s)]+\))/g).map(part=>{if(part.startsWith('`')&&part.endsWith('`'))return '<code>'+escape(part.slice(1,-1))+'</code>';const m=/^(!?)\[([^\]]+)\]\(([^)]+)\)$/.exec(part);if(m){const url=m[3];let safe=false;try{safe=['http:','https:'].includes(new URL(url).protocol);}catch{safe=/^\/media\/[0-9a-f-]{36}\.(jpg|png|webp|gif)$/.test(url);}if(safe)return m[1]?'<img loading="lazy" src="'+escape(url)+'" alt="'+escape(m[2])+'">':'<a href="'+escape(url)+'" rel="noopener noreferrer">'+escape(m[2])+'</a>';}return escape(part).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');}).join('');}
 export function renderMarkdown(source:string){
  const lines=source.replace(/\r\n?/g,'\n').split('\n');let out:string[]=[],code:string[]=[],fenced=false,list=false;
  const close=()=>{if(list){out.push('</ul>');list=false;}};
