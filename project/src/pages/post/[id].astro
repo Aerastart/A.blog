@@ -6,6 +6,7 @@ const p=db.prepare('SELECT posts.*,categories.name AS category_name FROM posts L
 if(!p) Astro.response.status=404;
 const url=p?safeMedia(String(p.media_url)):'';
 const related=p?db.prepare('SELECT id,title FROM posts WHERE published=1 AND id<>? ORDER BY (category_id IS ?) DESC,id DESC LIMIT 3').all(p.id,p.category_id):[];
+let embed='';if(url){const u=new URL(url,Astro.url.origin);if(['www.bilibili.com','bilibili.com'].includes(u.hostname)){const id=/^\/video\/(BV[a-zA-Z0-9]{10})(?:\/|$)/.exec(u.pathname)?.[1];if(id)embed='https://player.bilibili.com/player.html?bvid='+id+'&autoplay=0';}else if(['www.youtube.com','youtube.com','youtu.be'].includes(u.hostname)){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v');if(id&&/^[a-zA-Z0-9_-]{11}$/.test(id))embed='https://www.youtube-nocookie.com/embed/'+id;}}
 const directVideo=url&&/\.(mp4|webm|ogg)$/i.test(new URL(url,Astro.url.origin).pathname);
 ---
 <Base title={p?String(p.title):'404'}>
@@ -13,10 +14,11 @@ const directVideo=url&&/\.(mp4|webm|ogg)$/i.test(new URL(url,Astro.url.origin).p
 <a class="back" href="/" data-zh="返回博客" data-en="Back to journal">返回博客</a>
 {p?<><div class="article-head"><div class="meta">{p.category_name&&<a href={'/?category='+p.category_id}>{String(p.category_name)}</a>}<time>{String(p.created_at).slice(0,10)}</time></div><h1>{String(p.title)}</h1></div>
 {url&&p.kind==='image'&&<figure><img src={url} alt={String(p.title)}/></figure>}
-{url&&p.kind==='video'&&<figure>{directVideo&&<video controls preload="none" playsinline src={url}></video>}<p><a class="source" href={url} target="_blank" rel="noopener noreferrer" data-zh="打开原视频" data-en="Open original video">打开原视频</a></p></figure>}
+{url&&p.kind==='video'&&<figure>{embed&&<iframe title={String(p.title)} src={embed} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allowfullscreen></iframe>}{directVideo&&<video controls preload="none" playsinline src={url}></video>}<p><a class="source" href={url} target="_blank" rel="noopener noreferrer" data-zh="打开原视频" data-en="Open original video">打开原视频</a></p></figure>}
 <div class="prose" set:html={renderMarkdown(String(p.body))}/>
 {related.length>0&&<section class="related"><h2 data-zh="继续阅读" data-en="More stories">继续阅读</h2>{related.map(item=><a href={'/post/'+item.id}>{String(item.title)} <span aria-hidden="true">↗</span></a>)}</section>}</>:<h1 data-zh="内容不存在" data-en="Post not found">内容不存在</h1>}
 </article></Base>
 <style>
 .reading{max-width:720px;padding:36px 0 60px}.back{color:var(--muted);font-size:14px}.article-head{margin:44px 0 36px;padding-bottom:30px;border-bottom:1px solid var(--line)}.meta{display:flex;gap:16px;color:var(--muted);font-size:13px}.article-head h1{font-size:clamp(32px,5vw,52px);line-height:1.25;letter-spacing:-1px;overflow-wrap:anywhere;margin:18px 0 0}figure{margin:24px 0}figure img,figure video{display:block;width:100%;height:auto}.source{display:inline-block;border:1px solid var(--line);padding:8px 16px;border-radius:8px}.related{margin-top:56px;border-top:1px solid var(--line);padding-top:24px}.related a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.prose{overflow-wrap:anywhere}
+figure iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 </style>
