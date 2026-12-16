@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import {db,setting,safeMedia} from '../lib/db';
 const kind=Astro.url.searchParams.get('kind');
+const query=(Astro.url.searchParams.get('q')||'').trim().slice(0,100);
 const sections=db.prepare('SELECT * FROM sections WHERE visible=1 ORDER BY position,id').all();
 const allPosts=db.prepare('SELECT * FROM posts WHERE published=1 ORDER BY id DESC').all();
-const posts=allPosts.filter(p=>!Number(Astro.url.searchParams.get('category'))||p.category_id===Number(Astro.url.searchParams.get('category')));
+const posts=allPosts.filter(p=>(!Number(Astro.url.searchParams.get('category'))||p.category_id===Number(Astro.url.searchParams.get('category')))&&(!query||[p.title,p.body].some(v=>String(v).toLowerCase().includes(query.toLowerCase()))));
 const categories=db.prepare('SELECT * FROM categories ORDER BY position,id').all();
 const category=Number(Astro.url.searchParams.get('category'))||0;
 const blocks=kind?[{title:kind,kind}]:sections;
 ---
 <Base title={setting('site_name')}><div class="hero"><p class="muted">PERSONAL BLOG / JOURNAL</p><h1>{setting('site_name')}</h1><p>{setting('intro')}</p></div>
-<div class="row" style="margin:24px 0"><a href="/" class="muted">全部 / All</a>{categories.map(c=><a href={'/?category='+c.id} aria-current={category===c.id?'page':undefined}>{String(c.name)}</a>)}</div>
+<form method="get" action="/" class="row" role="search"><input name="q" value={query} placeholder="搜索文章 / Search" aria-label="搜索文章 / Search"/><button data-zh="搜索" data-en="Search">搜索</button></form><div class="row" style="margin:24px 0"><a href="/" class="muted">全部 / All</a>{categories.map(c=><a href={'/?category='+c.id} aria-current={category===c.id?'page':undefined}>{String(c.name)}</a>)}</div>
 {blocks.map(s=><section><h2>{String(s.title)}</h2>{posts.filter(p=>(!('category_id' in s)||!s.category_id||p.category_id===s.category_id)&&(!['article','video','image'].includes(String(s.kind))||p.kind===s.kind)).length===0&&<div class="card"><h3 data-zh="暂无内容" data-en="No posts yet">暂无内容</h3><p data-zh="发布内容后将在这里显示。" data-en="Published posts will appear here.">发布内容后将在这里显示。</p></div>}<div class="grid">{posts.filter(p=>(!('category_id' in s)||!s.category_id||p.category_id===s.category_id)&&(!['article','video','image'].includes(String(s.kind))||p.kind===s.kind)).map(p=><a class="card" href={'/post/'+p.id}>{p.kind==='image'&&safeMedia(String(p.media_url))&&<img loading="lazy" src={safeMedia(String(p.media_url))} alt={String(p.title)}/>}<p class="muted">{String(p.kind)}</p><h3>{String(p.title)}</h3><p>{String(p.body).slice(0,100)}</p></a>)}</div></section>)}
 {blocks.length===0&&<div class="card"><p>暂无可见板块，请在后台添加。</p></div>}
 </Base>
