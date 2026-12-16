@@ -17,4 +17,4 @@ if(db.prepare("SELECT value FROM settings WHERE key='initialized'").get()?.value
  db.exec("BEGIN; INSERT INTO sections(title,kind,position) VALUES('最新文章','latest',0); UPDATE settings SET value='1' WHERE key='initialized'; COMMIT;");
 }
 export function setting(key:string){return String(db.prepare('SELECT value FROM settings WHERE key=?').get(key)?.value??'');}
-export function safeMedia(value:string){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
+export function safeMedia(value:string){if(/^\/media\/[0-9a-f-]{36}\.(jpg|png|webp|gif|mp4|webm)$/.test(value))return value;try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
