@@ -1,0 +1,10 @@
+// Deliberately limited Markdown subset; escape all user HTML first.
+const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+function inline(s:string){return escape(s).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
+export function renderMarkdown(source:string){
+ const lines=source.replace(/\r\n?/g,'\n').split('\n');let out:string[]=[],code:string[]=[],fenced=false,list=false;
+ const close=()=>{if(list){out.push('</ul>');list=false;}};
+ for(const line of lines){if(line.startsWith('\x60\x60\x60')){close();if(fenced){out.push('<pre><code>'+escape(code.join('\n'))+'</code></pre>');code=[];}fenced=!fenced;continue;}if(fenced){code.push(line);continue;}
+ const item=line.match(/^[-*] (.+)$/);if(item){if(!list){out.push('<ul>');list=true;}out.push('<li>'+inline(item[1])+'</li>');continue;}close();const h=line.match(/^(#{1,6}) (.+)$/);if(h){const n=Math.min(6,h[1].length+1);out.push('<h'+n+'>'+inline(h[2])+'</h'+n+'>');}else if(line.startsWith('> ')){out.push('<blockquote>'+inline(line.slice(2))+'</blockquote>');}else if(line.trim()){out.push('<p>'+inline(line)+'</p>');}}
+ close();if(fenced)out.push('<pre><code>'+escape(code.join('\n'))+'</code></pre>');return out.join('\n');
+}
