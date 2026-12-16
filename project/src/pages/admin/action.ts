@@ -21,5 +21,5 @@ else if(['category-delete','section-delete','post-delete'].includes(action)){con
 else if(action==='section-order'||/^(category|section)-(up|down)$/.test(action)){const table=action.startsWith('category')?'categories':'sections';const ids=db.prepare('SELECT id FROM '+table+' ORDER BY position,id').all().map(r=>Number(r.id));let order=ids.slice();if(action==='section-order'){order=str('ids')?str('ids').split(',').map(Number):[];if(order.length!==ids.length||new Set(order).size!==ids.length||order.some(x=>!ids.includes(x)))throw Error();}else{const i=order.indexOf(id),j=i+(action.endsWith('up')?-1:1);if(i>=0&&j>=0&&j<order.length)[order[i],order[j]]=[order[j],order[i]];}db.exec('BEGIN');try{const q=db.prepare('UPDATE '+table+' SET position=? WHERE id=?');order.forEach((x,i)=>q.run(i,x));db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}
 else return new Response('Unknown action',{status:400});
 }catch{return new Response('Invalid operation',{status:400});}
-return redirect('/admin',303);
+return redirect('/admin#'+(action.startsWith('post-')?'posts':action.startsWith('category-')?'categories':action.startsWith('section-')?'sections-panel':action.startsWith('media-')?'media':'settings'),303);
 };
