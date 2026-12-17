@@ -13,6 +13,6 @@ const channel=get('channel');const contact=normalizeContact(channel,get('contact
 if(!limit('contact:'+contact,10,600000))return done('limited');
 if(action==='send')return done(await send(channel as 'email'|'phone',contact)?'sent':'delivery');
 if(password.length<12||password.length>128)return done('invalid');
-if(action==='register')return done(register(channel,contact,password,get('code'))?'registered':'invalid');
-if(action==='login'){const token=login(contact,password);if(!token)return done('invalid');cookies.set('blog_session',token,{path:'/',httpOnly:true,sameSite:'lax',secure:!import.meta.env.DEV,maxAge:604800});return done('login');}
+if(action==='register')return done(await register(channel,contact,password,get('code'))?'registered':'invalid');
+if(action==='login'){const token=await login(contact,password);if(!token)return done('invalid');cookies.set('blog_session',token,{path:'/',httpOnly:true,sameSite:'lax',secure:!import.meta.env.DEV,maxAge:604800});return done('login');}
 return done('invalid');}catch{return done('unavailable');}};
