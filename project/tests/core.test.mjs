@@ -9,3 +9,7 @@ test('Markdown preserves code safely',()=>{assert.match(renderMarkdown('~~~'.rep
 test('Verification codes are six digits and bound to contact',()=>{const old=process.env.BLOG_VERIFICATION_SECRET;try{process.env.BLOG_VERIFICATION_SECRET='test-only-secret-not-for-production-123';const code=verificationCode();assert.match(code,/^\d{6}$/);const digest=verificationDigest('a@example.com',code);assert.equal(verifyDigest('a@example.com',code,digest),true);assert.equal(verifyDigest('b@example.com',code,digest),false);}finally{if(old===undefined)delete process.env.BLOG_VERIFICATION_SECRET;else process.env.BLOG_VERIFICATION_SECRET=old;}});
 test('Invalid verification digest is rejected',()=>{assert.equal(verifyDigest('a@example.com','123456','bad'),false);});
 test('Markdown escapes image attribute injection',()=>{const html=renderMarkdown('![a" onerror="x](https://example.com/a.png)');assert.ok(html.includes('&quot;'));assert.ok(!html.includes('alt="a" onerror="x"'));});
+
+import {validName,saveMedia} from '../src/lib/media.ts';
+test('Media names reject traversal',()=>{assert.equal(validName('../secret.png'),false);assert.equal(validName('12345678-1234-1234-1234-123456789abc.png'),true);});
+test('Media MIME whitelist rejects inherited object properties',async()=>{await assert.rejects(saveMedia(new ReadableStream(),'constructor',1),/Unsupported/);});
