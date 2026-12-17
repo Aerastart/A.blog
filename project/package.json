@@ -7,7 +7,8 @@
     "build": "astro build",
     "start": "node dist/server/entry.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "verify": "npm run test && npm run build"
+    "verify": "npm run test && npm run build",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
