@@ -8,9 +8,9 @@ export const POST:APIRoute=async({request,url,redirect})=>{
 if(!authorized(request))return challenge();
 if(request.headers.get('origin')!==url.origin)return new Response('Forbidden',{status:403});
 const n=Number(request.headers.get('content-length'));if(!Number.isSafeInteger(n)||n<1||n>2000000||!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return new Response('Invalid request',{status:400});
-const f=await request.formData();const str=(k:string)=>String(f.get(k)||'').trim();const action=str('action'),id=Number(str('id')),category=Number(str('category_id'))||null;
+let f:FormData;try{f=await request.formData();}catch{return new Response('Invalid form',{status:400});}const str=(k:string)=>String(f.get(k)||'').trim();const action=str('action'),id=Number(str('id')),category=str('category_id')?Number(str('category_id')):null;
 if(!Number.isSafeInteger(id)||id<0||(category!==null&&(!Number.isSafeInteger(category)||category<1)))return new Response('Invalid identifier',{status:400});
-const kind=['article','image','video','latest'].includes(str('kind'))?str('kind'):'article';
+const kind=str('kind')||'article';if(!['article','image','video','latest'].includes(kind))return new Response('Invalid kind',{status:400});
 try{
 if(action==='media-delete'){const name=str('name');if(!validName(name))throw Error();const url='/media/'+name;if(db.prepare('SELECT id FROM posts WHERE media_url=? OR instr(body,?)>0 LIMIT 1').get(url,url)||db.prepare("SELECT key FROM settings WHERE key LIKE 'cover:%' AND value=? LIMIT 1").get(url))return new Response('Media is referenced by content',{status:409});unlinkSync(join(mediaRoot(),name));}
 else if(action==='settings-save'){const name=str('site_name').slice(0,100),intro=str('intro').slice(0,500);if(!name)throw Error();db.exec('BEGIN');try{const q=db.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value');q.run('site_name',name);q.run('intro',intro);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}
