@@ -1,0 +1,12 @@
+import {existsSync,mkdirSync,cpSync,writeFileSync} from 'node:fs';
+import {resolve,isAbsolute,join,relative} from 'node:path';
+const target=process.env.BLOG_RELEASE_PATH;
+if(!target||!isAbsolute(target))throw Error('Set authorized absolute BLOG_RELEASE_PATH');
+const root=resolve('.'),dest=resolve(target);
+if(relative(root,dest)===''||!relative(root,dest).startsWith('..'))throw Error('Release must be outside source');
+if(!existsSync('dist/server/entry.mjs'))throw Error('Build first');
+const release=join(dest,'a-blog-'+new Date().toISOString().replace(/[:.]/g,'-'));
+mkdirSync(release,{recursive:true});
+for(const name of ['dist','package.json','package-lock.json'])if(existsSync(name))cpSync(name,join(release,name),{recursive:true,errorOnExist:true,force:false});
+writeFileSync(join(release,'RUN.txt'),'Install production dependencies using the authorized npm configuration. Set external BLOG_DB_PATH, BLOG_MEDIA_PATH and BLOG_ADMIN_PASSWORD. Use HTTPS. Run npm start. Do not enable local auth bypass.\n');
+console.log('Release:',release);
