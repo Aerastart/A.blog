@@ -10,7 +10,7 @@
 - [最新交接](记录/交接包/README.md)
 - [资产登记](asset-manifest.yaml)
 - [审查入口](审查/README.md)
-- 工程：`project/`（尚未创建代码）
-- 研究与验收：`资料/`（待实际资料产生后建立）
+- 工程：[project/](project/README.md)（正式源码及测试）
+- 研究与验收：`资料/`（实际验收报告待补充）
 
 中央规范：https://github.com/Aerastart/A.central/blob/main/个人档案与协作规范/AI协作档案总索引.md
