@@ -1,8 +1,8 @@
 # A.Blog
 
-正式博客项目。项目 ID：`A_BLOG`；职责：Development；当前仓库：`Aerastart/A.blog`（main）。
+正式博客项目。项目 ID：`A.blog`；职责：Development；当前仓库：`Aerastart/A.blog`（main）。
 
-> 2026-12-16 新仓库初始化。原中央登记 `Aerastart/A.Blog` 为历史映射，原项目身份与历史资料保留，不代表旧工程已迁入。
+> 2026-12-16 新仓库初始化。原中央登记 `Aerastart/A.blog` 为历史映射，原项目身份与历史资料保留，不代表旧工程已迁入。
 
 - [AI 接手入口](AI-START-HERE.md)
 - [唯一项目方案](方案/项目总体方案.md)

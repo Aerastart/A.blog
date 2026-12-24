@@ -1,8 +1,10 @@
 # AI-START-HERE
 
+> 2026-12-24：项目 ID 直接使用仓库名（保留实际大小写），旧下划线 ID 仅为历史兼容别名；业务数据库内部 ID 不变。
+
 <!-- AI-START-HERE-VERSION: 2026-12-16.01 -->
 
-项目：A.Blog；project_id：`A_BLOG`；repository：`Aerastart/A.blog`；role_id：`Development`；身份：`A.blog-Development`。正式独立博客项目，当前状态：新仓库基础初始化中。
+项目：A.Blog；project_id：`A.blog`；repository：`Aerastart/A.blog`；role_id：`Development`；身份：`A.blog-Development`。正式独立博客项目，当前状态：新仓库基础初始化中。
 
 每次接手依次读取：[中央模板](https://github.com/Aerastart/A.central/blob/main/个人档案与协作规范/AI-START-HERE.md)、[中央协作规范](https://github.com/Aerastart/A.central/blob/main/规范/AI角色定位与协作规范.md)、[唯一方案](方案/项目总体方案.md)、[当前推进](进度/当前推进.md)、[最新交接](记录/交接包/README.md)、[中央广播索引](https://github.com/Aerastart/A.central/blob/main/多AI协作工作区/中央广播/广播总索引.md)、[本地操作规范](https://github.com/Aerastart/A.central/blob/main/规范/本地/本地运行环境接入与项目测试使用规范.md)与[资产登记](asset-manifest.yaml)。以中央模板当前有效版本为准。
 
