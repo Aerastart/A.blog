@@ -21,9 +21,10 @@ verified_resources:
   - {name: dependencies, path: 'E:\A\A.Blog\project\node_modules', version: '295 packages; exact resolved versions pending', purpose: application dependencies}
   - {name: runtime configuration, path: 'E:\AI\Config\Projects\A.Blog\runtime.json', version: not_applicable, purpose: nonsecret configuration}
   - {name: credential directory, path: 'E:\AI\Secrets\Projects\A.Blog', version: not_applicable, purpose: credentials; no credential file confirmed}
-  - {name: database directory, path: 'E:\AI\data\Database\A.Blog', version: not_applicable, purpose: database storage; blog.sqlite absent}
+  - {name: database directory, path: 'E:\AI\data\Database\A.Blog', version: not_applicable, purpose: database storage; blog.sqlite exists, schema-only read-only verified}
   - {name: logs directory, path: 'E:\AI\data\Logs\A.Blog', version: not_applicable, purpose: project logs}
   - {name: npm configuration, path: 'E:\AI\Config\Common\NodeJS\npmrc', scope: shared, purpose: npm configuration}
 task: first_formal_web_start
 account: local_user_not_reported
 verification: '2026-12-17 user PowerShell receipt; environment preparation successful; 3501 no listener; runtime not verified; npm install-script warnings pending'
+current_verification: '2026-12-25 nine unit tests and isolated SQLite browser Web smoke passed; actual blog.sqlite exists and schema-only read-only check found categories/posts/sections/settings; no business data read, 3501 idle'
