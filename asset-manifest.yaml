@@ -18,7 +18,7 @@ project_secrets_path: 'E:\AI\Secrets\Projects\A.Blog'
 verified_resources:
   - {name: Node.js, path: 'E:\AI\Environment\NodeJS\node.exe', version: '26.14.0', scope: shared, purpose: runtime}
   - {name: SQLite module, path: 'E:\AI\Environment\NodeJS\node.exe', version: unknown, purpose: embedded database runtime}
-  - {name: dependencies, path: 'E:\A\A.Blog\project\node_modules', version: '295 packages; exact resolved versions pending', purpose: application dependencies}
+  - {name: dependencies, path: 'E:\AI\Environment\Runtime\A.blog\project\node_modules', project_entry: 'E:\A\A.Blog\project\node_modules', version: 'astro 5.18.2; @astrojs/node 9.5.5', purpose: 'external application dependencies via junction; 9/9 isolated tests passed after relocation on Node22'}
   - {name: runtime configuration, path: 'E:\AI\Config\Projects\A.Blog\runtime.json', version: not_applicable, purpose: nonsecret configuration}
   - {name: credential directory, path: 'E:\AI\Secrets\Projects\A.Blog', version: not_applicable, purpose: credentials; no credential file confirmed}
   - {name: database directory, path: 'E:\AI\data\Database\A.Blog', version: not_applicable, purpose: database storage; blog.sqlite exists, schema-only read-only verified}
